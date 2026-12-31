@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #050505;
+  --bg-obsidian-soft: #0c0c0e;
+  --bg-white: #ffffff;
+  --bg-surface-dark: rgba(255, 255, 255, 0.035);
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --border-dark-strong: rgba(255, 255, 255, 0.18);
+  --accent-orange: #ff5e00;
+  --accent-amber: #ff8c00;
+  --accent-glow: rgba(255, 94, 0, 0.42);
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background-color: var(--bg-obsidian);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Primary glowing orange-amber button */
+.btn-amber {
+  background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-amber) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(255, 160, 80, 0.4) inset,
+    0 10px 30px -6px rgba(255, 94, 0, 0.55);
+  transition: transform 200ms var(--ease-expo), box-shadow 200ms var(--ease-expo), filter 200ms ease;
+}
+
+.btn-amber:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(255, 190, 120, 0.55) inset,
+    0 14px 36px -4px rgba(255, 94, 0, 0.72);
+  filter: brightness(1.06);
+}
+
+.btn-amber:active {
+  transform: translateY(0);
+}
+
+/* Secondary frosted dark glass button */
+.btn-glass-dark {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 200ms var(--ease-expo), background-color 200ms ease, border-color 200ms ease;
+}
+
+.btn-glass-dark:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Floating glass pill navbar */
+.pill-nav-glass {
+  background: rgba(10, 10, 12, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 18px 44px -16px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+/* Diagonal Hero amber light beam */
+@keyframes beam-drift {
+  0%, 100% {
+    transform: rotate(-28deg) translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: rotate(-26deg) translate3d(-18px, 14px, 0) scale(1.04);
+    opacity: 1;
+  }
+}
+
+.hero-beam {
+  animation: beam-drift 14s ease-in-out infinite;
+  transform-origin: top right;
+}
+
+/* Preloader ring spin */
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.preloader-ring {
+  animation: ring-spin 1.1s linear infinite;
+}
+
+/* Marquee continuous loop */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Glowing horizon arc in CTA */
+.horizon-arc-glow {
+  background:
+    radial-gradient(62% 76% at 50% 98%, rgba(255, 250, 236, 0.98) 0%, rgba(255, 200, 122, 0.9) 22%, rgba(255, 94, 0, 0.78) 46%, rgba(255, 94, 0, 0.2) 68%, transparent 84%);
+  filter: blur(2px);
+}
+
+.horizon-arc-rim {
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, #050505 0%, #050505 97%, transparent 100%);
+  box-shadow:
+    0 -2px 0 0 rgba(255, 245, 224, 0.95),
+    0 -10px 32px 0 rgba(255, 140, 0, 0.78),
+    0 -36px 90px 12px rgba(255, 94, 0, 0.55),
+    0 -90px 160px 28px rgba(255, 94, 0, 0.28);
+}
+
+/* Subtle ember float for footer */
+@keyframes ember-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 14px), -88px, 0);
+    opacity: 0;
+  }
+}
+
+.ember-dot {
+  animation: ember-float var(--ember-dur, 9s) linear var(--ember-delay, 0s) infinite;
+}
+
+/* Subtle scroll cue bob */
+@keyframes cue-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+.scroll-cue {
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+
+/* Preloader concentric ring pulse */
+@keyframes preloader-dot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.85;
+  }
+}
+
+.preloader-dot {
+  animation: preloader-dot-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes intro-frame-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-frame-enter {
+  animation: intro-frame-in 260ms var(--ease-expo) both;
+}
+
+/* Animated amber pulse traveling along Hero circuit SVG paths */
+@keyframes circuit-dash {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.circuit-pulse {
+  stroke-dasharray: 42 178;
+  animation: circuit-dash 3.2s linear infinite;
+}
+
+/* Reverse marquee row for dual-row floating ceremony tags */
+@keyframes marquee-scroll-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle bento spotlight sheen on mouse hover */
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(16, 16, 20, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 260ms ease, transform 260ms var(--ease-expo);
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 120, 20, 0.16),
+    transparent 62%
+  );
+}
+
+.bento-card:hover {
+  border-color: rgba(255, 140, 0, 0.34);
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+/* Subtle ambient audio equalizer bars for motion reel bento widget */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 1.35s ease-in-out infinite;
+}
+
+/* Central Hero Hub soft amber breathing glow */
+@keyframes hub-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 168, 86, 0.35),
+      0 0 36px -6px rgba(255, 94, 0, 0.55),
+      0 18px 46px -14px rgba(0, 0, 0, 0.9);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 200, 128, 0.55),
+      0 0 58px -2px rgba(255, 110, 0, 0.78),
+      0 22px 54px -12px rgba(0, 0, 0, 0.92);
+  }
+}
+
+.hero-hub-chip {
+  animation: hub-breathe 3.8s ease-in-out infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-beam,
+  .preloader-ring,
+  .preloader-dot,
+  .marquee-track,
+  .marquee-track-reverse,
+  .circuit-pulse,
+  .eq-bar,
+  .hero-hub-chip,
+  .ember-dot,
+  .scroll-cue {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal mobile video track */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
